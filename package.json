@@ -1,0 +1,29 @@
+{
+  "name": "servicenow-atf-skill",
+  "version": "0.1.0",
+  "description": "ServiceNow ATF automation skill for Claude Code, Cursor, Windsurf, and Gemini. Create/run/inspect Automated Test Framework tests via Fluent SDK (now-sdk) or a zero-install Scripted REST builder (Path B) that bypasses the glide_var Table-API filter.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bermudas/servicenow-atf-skill.git"
+  },
+  "homepage": "https://github.com/bermudas/servicenow-atf-skill",
+  "bugs": {
+    "url": "https://github.com/bermudas/servicenow-atf-skill/issues"
+  },
+  "author": "Alexander Bychinskiy",
+  "license": "MIT",
+  "keywords": [
+    "servicenow",
+    "atf",
+    "automated-test-framework",
+    "fluent-sdk",
+    "now-sdk",
+    "test-automation",
+    "scripted-rest-api",
+    "glide-var",
+    "claude-code",
+    "skill",
+    "plugin"
+  ]
+}

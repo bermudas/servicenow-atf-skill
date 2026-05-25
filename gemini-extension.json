@@ -1,0 +1,6 @@
+{
+  "name": "servicenow-atf-skill",
+  "description": "Create, run, and inspect ServiceNow ATF tests programmatically. Fluent SDK + Path B Scripted REST builder for glide_var step inputs.",
+  "version": "0.1.0",
+  "contextFileName": "GEMINI.md"
+}

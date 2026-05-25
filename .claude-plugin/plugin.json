@@ -1,0 +1,21 @@
+{
+  "name": "servicenow-atf-skill",
+  "version": "0.1.0",
+  "description": "Create, run, and inspect ServiceNow Automated Test Framework (ATF) tests programmatically via two proven paths: the official @servicenow/sdk Fluent toolchain (.now.ts → now-sdk build/install) and a zero-install Scripted-REST builder (Path B) that bypasses the platform's glide_var Table-API filter on sys_atf_step.inputs.",
+  "author": {
+    "name": "Alexander Bychinskiy",
+    "url": "https://github.com/bermudas"
+  },
+  "repository": "https://github.com/bermudas/servicenow-atf-skill",
+  "license": "MIT",
+  "keywords": [
+    "servicenow",
+    "atf",
+    "automated-test-framework",
+    "fluent-sdk",
+    "now-sdk",
+    "test-automation",
+    "scripted-rest-api",
+    "glide-var"
+  ]
+}

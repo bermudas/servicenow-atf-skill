@@ -1,0 +1,15 @@
+{
+  "name": "servicenow-atf-skill",
+  "owner": {
+    "name": "Alexander Bychinskiy",
+    "url": "https://github.com/bermudas"
+  },
+  "plugins": [
+    {
+      "name": "servicenow-atf-automation",
+      "source": "./skills/servicenow-atf-automation",
+      "description": "ServiceNow ATF: Fluent SDK (now-sdk build/install) + Path B Scripted REST builder for glide_var step inputs. Create / run / inspect sys_atf_test programmatically.",
+      "version": "0.1.0"
+    }
+  ]
+}

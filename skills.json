@@ -1,0 +1,18 @@
+{
+  "_comment": "Single-skill registry for the servicenow-atf-skill plugin. Mirrors the sdlc-skills `skills.json` shape so the same installers can pick it up.",
+
+  "monorepo": {
+    "id": "servicenow-atf-skill",
+    "repo": "bermudas/servicenow-atf-skill",
+    "ref": "main"
+  },
+
+  "skills": [
+    {
+      "id": "servicenow-atf-automation",
+      "monorepo": "servicenow-atf-skill",
+      "name": "servicenow-atf-automation",
+      "description": "Create / run / inspect ServiceNow Automated Test Framework (ATF) tests programmatically. Fluent SDK (now-sdk build/install) for code-in-repo; Path B Scripted REST builder for server-side GlideRecord writes that bypass the glide_var Table-API filter on sys_atf_step.inputs."
+    }
+  ]
+}

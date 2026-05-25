@@ -1,0 +1,21 @@
+{
+  "name": "servicenow-atf-skill",
+  "displayName": "ServiceNow ATF Automation",
+  "description": "Create, run, and inspect ServiceNow Automated Test Framework (ATF) tests programmatically. Fluent SDK (now-sdk) + Path B Scripted REST builder for glide_var step inputs.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Alexander Bychinskiy",
+    "email": "bermudas.alexander@gmail.com"
+  },
+  "homepage": "https://github.com/bermudas/servicenow-atf-skill",
+  "repository": "https://github.com/bermudas/servicenow-atf-skill",
+  "license": "MIT",
+  "keywords": [
+    "servicenow",
+    "atf",
+    "test-automation",
+    "fluent-sdk",
+    "now-sdk"
+  ],
+  "skills": "./skills/"
+}
