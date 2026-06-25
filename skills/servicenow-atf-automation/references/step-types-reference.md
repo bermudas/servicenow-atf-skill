@@ -2,6 +2,14 @@
 
 The step types pre-mapped in `scripts/builder_operation.js`, the inputs they accept, and how to discover step types not yet mapped on your instance.
 
+> **This doc curates the common `type` keywords mapped in `builder_operation.js`'s
+> `STEP_CONFIGS`** (the script maps many more than the table below documents). For the **full
+> registry an instance actually ships** (measured at 128 types / 16 categories on Yokohama P12)
+> with real usage frequency, execution environments, and version notes, see
+> [yokohama-step-catalog.md](yokohama-step-catalog.md). For **how each family addresses and
+> manipulates elements** (the `description`-grammar per step type), see
+> [interaction-patterns.md](interaction-patterns.md).
+
 ## Pre-mapped step types
 
 The mapping below is what `builder_operation.js` ships with. Each row shows the `type` keyword you use in the spec, the OOTB `sys_atf_step_config.sys_id` it points to, and the inputs it expects.

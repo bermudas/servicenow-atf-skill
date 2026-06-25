@@ -18,6 +18,13 @@ Validate there is at least one record in 'incident' matching query: state = 2
 
 If the description is missing values you'd expect, the input write didn't take.
 
+**This is also the basis for full test extraction on SSO instances.** Because `description`
+carries the full rendered config (field values, groups, assertions) while `inputs` stays empty/,
+you can reconstruct an entire test's intent from `order` + `display_name` + `description` — no
+Path B `read_step`, no SDK. And when Basic Auth is rejected by SSO, you can still issue these
+reads by reusing a logged-in **CDP browser session cookie** (+ `g_ck`). See
+[sso-cdp-session-extraction.md](sso-cdp-session-extraction.md).
+
 ## POST to `/api/now/table/sys_atf_step` returns 201 but the step does nothing
 
 **Symptom:** You posted a step with body like `{"step_config": "...", "var__m_atf_input_variable_<sc_id>": "<value>"}`. HTTP 201 came back. But the step's `description` is empty and running the test logs `Impersonate the user: ` (blank).

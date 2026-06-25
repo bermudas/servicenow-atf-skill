@@ -7,3 +7,6 @@ node_modules/
 *.pyc
 __pycache__/
 .venv/
+
+# Extracted ServiceNow ATF test cases (live data dump — not for commit)
+extracted-test-cases/

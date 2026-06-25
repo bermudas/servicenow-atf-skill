@@ -230,13 +230,18 @@ Failures generally fall into three buckets — diagnose by where the failure sur
 | Test runs but step fails with `FAILURE: ...` | Real test logic — your data doesn't match the assertion, or `assert_type` is wrong | Re-read the step's output message. Common: `assert_type` defaulting to something other than `records_match_query`; choice values being labels instead of stored integers; encoded query referencing a field that doesn't exist on the table. |
 | Suite triggered but `Skipped` for everything | No online Test Runner agent | Have someone log in to `/atf/agent.do` in a browser to bring an agent online. Check `sys_atf_agent` for `status=Online`. |
 | `Requested URI does not represent any resource` for a `/api/...` endpoint | Wrong base_uri (the path includes a namespace) | Standard SN scripted REST APIs are at `/api/<namespace>/<service_id>/<relative_path>`. For OOTB APIs that namespace is `now` — so the full path is `/api/now/<service_id>/...`, not `/api/<service_id>/...`. |
-| `User Not Authenticated` with valid creds | The endpoint requires UI session, not basic auth, OR MFA is required for the route | This skill avoids those endpoints. If you must hit one, use OAuth — see [references/roles-and-access.md](references/roles-and-access.md) for the OAuth setup. |
+| `User Not Authenticated` with valid creds | The endpoint requires UI session, not basic auth, OR MFA is required for the route | This skill avoids those endpoints. If you must hit one, use OAuth — see [references/roles-and-access.md](references/roles-and-access.md) for the OAuth setup. **Or, behind SSO/MFA with no service account, reuse a logged-in CDP browser session** (cookies + `g_ck` as `X-UserToken`) — see [references/sso-cdp-session-extraction.md](references/sso-cdp-session-extraction.md). |
 
 More gotchas live in [references/gotchas.md](references/gotchas.md).
 
 ## Discovering what already exists on the instance
 
-The skill ships with two browse-and-discover scripts for exploring an unfamiliar instance:
+The skill ships with two browse-and-discover scripts for exploring an unfamiliar instance.
+
+> **On SSO/MFA instances** the Basic-Auth `curl` in these scripts returns 401. Run the same reads
+> through `scripts/cdp_session.mjs` instead (it borrows a logged-in CDP Chrome session) —
+> `cdp_session.mjs atf <outDir>` dumps every ATF table, `cdp_session.mjs get <path>` does ad-hoc
+> reads. See [references/sso-cdp-session-extraction.md](references/sso-cdp-session-extraction.md).
 
 ### Step type catalog — what methods are available
 
@@ -251,7 +256,7 @@ The skill ships with two browse-and-discover scripts for exploring an unfamiliar
 ./scripts/discover_steps.sh <step_config_sys_id>
 ```
 
-A standard instance ships with ~102 step types across 13 categories (Server, Form, Service Portal, REST, Email, etc.). The third form is the canonical way to learn what inputs to put in your spec for a step type that isn't pre-mapped — it queries `atf_input_variable` for the element names, types, mandatory flags, and default values.
+Step-type count is version- and plugin-dependent: a live **Yokohama Patch 12** instance was measured at **128 step types across 16 categories** (Server, Form, Custom UI, List, Service Catalog, REST, Email, Service Graph, etc.) — see [references/yokohama-step-catalog.md](references/yokohama-step-catalog.md) for the full ground-truth registry with real usage frequency and the version-delta note. The third form above is the canonical way to learn what inputs to put in your spec for a step type that isn't pre-mapped — it queries `atf_input_variable` for the element names, types, mandatory flags, and default values.
 
 ### Test catalog — what's already built
 
@@ -421,7 +426,9 @@ Read these on demand:
 |---|---|
 | [references/architecture.md](references/architecture.md) | "Why doesn't the Table API work for `inputs`?" — the full explanation of the `glide_var` filter and the server-side bypass. |
 | [references/roles-and-access.md](references/roles-and-access.md) | Setting up roles, dealing with MFA, OAuth alternative, runner agent lifecycle. |
-| [references/step-types-reference.md](references/step-types-reference.md) | The 18 pre-mapped step types, their input schemas, and how to discover more on your instance. |
+| [references/step-types-reference.md](references/step-types-reference.md) | The step types Path B pre-maps, their input schemas, and how to discover more on your instance. |
+| [references/yokohama-step-catalog.md](references/yokohama-step-catalog.md) | **The full ATF step-type registry as it actually exists on Yokohama** — 128 types / 16 categories, with real usage frequency from a 980-test / 25k-step corpus, execution environments (UI / Server-Independent / Server-REST), `can_mutate_page` / `batch_order_constraint` semantics, deprecated/unused flags, and the per-version / per-plugin difference note. Read this for "what actions/step types are available and which ones matter." |
+| [references/interaction-patterns.md](references/interaction-patterns.md) | **How ATF addresses and manipulates elements**, with real `description`-grammar samples per family: step-output→input data passing (`{{Step N: Type.Output}}`), failure-timeout convention, the five UI surfaces (Form / List / Catalog / Service Portal / Custom UI), Custom UI **component descriptors** (`'Button <button>: Register'`, page area), classic Form/List/Server grammars, and the anatomy of a real ITSM test. Read this for "different elements and interaction patterns." |
 | [references/spec-schema.md](references/spec-schema.md) | The full JSON spec language (every supported field, every constraint). |
 | [references/gotchas.md](references/gotchas.md) | The known traps — `assert_type` values, encoded query syntax, MFA paths, namespace prefixes, choice fields vs labels. |
 | [references/api-cheatsheet.md](references/api-cheatsheet.md) | Every endpoint with curl examples — build, run, poll, results, discovery, cleanup. |
@@ -429,6 +436,7 @@ Read these on demand:
 | [references/ci-cd-integration.md](references/ci-cd-integration.md) | How to wire dispatch into Jenkins / GitHub Actions / Azure DevOps Pipelines. Includes the runner-type ceiling (`/api/sn_cicd/testsuite/run` needs a scheduled runner — Path B `action:"run"` works around it for dev/PoC), polling-loop patterns, parallel-suite notes, secrets handling. Read before writing CI yaml. |
 | [references/test-data-factory.md](references/test-data-factory.md) | The `ATFTestDataFactory` Script Include pattern: centralised fixture creation + ledgered cleanup. Conditional-skip pattern. Orphan-data backstops. Relationship to test-layer seed frameworks (Playwright / Cypress / pytest fixtures) at the UI/E2E layer. |
 | [references/poc-bench-patterns.md](references/poc-bench-patterns.md) | **Reusable patterns proven on real ATF benches**: ACL outcome differential via `enforce_security=true/false`, destructive-cascade substitution via `run_server_script` + count-back anchors, server-side REST cleanup for tables without Agent DELETE ACL, the hybrid-coverage decision matrix (what ATF covers cleanly vs what stays with Playwright/Cypress at the UI layer), `simple_name_values` normalization, operational patterns (single-runner state accumulation, pre-flight scope check, whitelist substring discipline, aria-vs-text). **Read this for "what does this skill actually do well, what does it not, and how do I plan a hybrid test from day 1"** — cross-referenced against ServiceNow's own docs and community pattern catalogs. |
+| [references/sso-cdp-session-extraction.md](references/sso-cdp-session-extraction.md) | **SSO/MFA instances where Basic Auth is rejected and there's no service account / OAuth app.** Reuse a logged-in **CDP browser session** (cookies + `g_ck`) to read/extract existing ATF tests via Table API / JSONv2 — the `description` field carries the full step config even though `inputs` is `glide_var`-empty — and to do setup/teardown **writes** (users, group members, record cleanup), including in-process from a CDP-attached **Playwright mirror**. Plus the isolation/cleanup model for mirroring an ATF test in a no-rollback external runner (reuse identities + run-marker + API delete + backstop). Proven on a live enterprise SSO tenant. |
 
 ## Script index
 
@@ -444,5 +452,6 @@ Under `scripts/`:
 | `discover_steps.sh [--categories | step_config_sys_id]` | Step-type catalog: `--categories` for counts, no-arg for full list, sys_id for input schema. |
 | `explore_tests.sh [--list / --search / --by-table / --dump]` | Test catalog: stats, listing, search, reverse-engineer existing tests into Path B JSON specs. |
 | `inspect_test.sh <test_sys_id \| --name pattern>` | Deep inspect: single test's full step list with descriptions, or name search. |
+| `cdp_session.mjs <harvest\|get\|extract\|atf>` | **SSO/MFA fallback (no Basic Auth).** Reuses a logged-in CDP-debuggable Chrome to call the API via in-page `fetch` (inherits the session cookies + `g_ck`). `harvest` prints `COOKIE_HEADER`/`G_CK` for curl; `get <path>` does one authenticated read; `extract <table> [query]` pages a whole table with re-attach + transient-403 retry + checkpoint; `atf [outDir]` dumps all ATF tables. Use when `explore_tests.sh`/`inspect_test.sh`/`discover_steps.sh` 401 behind SSO. See [references/sso-cdp-session-extraction.md](references/sso-cdp-session-extraction.md). |
 
-All scripts read credentials from `.env` via `_env.sh`. None hardcode an instance.
+The `.sh` scripts read credentials from `.env` via `_env.sh`; none hardcode an instance. `cdp_session.mjs` is the one exception — it needs no password (it borrows a browser session) and reads `SN_ATF_INSTANCE` from the environment plus optional `CDP_ENDPOINT` (default `http://[::1]:9222`).
