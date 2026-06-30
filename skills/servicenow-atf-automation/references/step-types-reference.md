@@ -8,7 +8,9 @@ The step types pre-mapped in `scripts/builder_operation.js`, the inputs they acc
 > with real usage frequency, execution environments, and version notes, see
 > [yokohama-step-catalog.md](yokohama-step-catalog.md). For **how each family addresses and
 > manipulates elements** (the `description`-grammar per step type), see
-> [interaction-patterns.md](interaction-patterns.md).
+> [interaction-patterns.md](interaction-patterns.md). For a **copy-paste JSON example + input
+> schema per step type** (the from-scratch authoring cookbook), see
+> [step-recipes.md](step-recipes.md).
 
 ## Pre-mapped step types
 

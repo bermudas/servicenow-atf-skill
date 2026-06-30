@@ -91,7 +91,7 @@ submit* blocks, with server setup/assertions hoisted out of the middle.
 - **Assert Text on Page (Custom UI)** (1497) · **Click Component (Custom UI)** (1354)
 - **Component State Validation (Custom UI)** (831) · **Set Component Values (Custom UI)** (578)
 - **Open Service Portal Page** (170) · **Component Value Validation (Custom UI)** (51)
-- **Click UI Element (Custom)** (48) · **Execute epModal dialog** (5)
+- **Click UI Element (Custom)** (48) · **Execute customModal dialog** (5)
 
 ### List and Related List (6)
 - **Validate List UI Action Visibility** (574) · **Click a List UI Action** (334) · **Apply Filter to List** (265)

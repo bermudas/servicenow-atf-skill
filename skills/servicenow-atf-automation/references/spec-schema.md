@@ -2,6 +2,8 @@
 
 The full JSON shape that `build_test.sh` posts to the Path B endpoint, with every field documented.
 
+> For a ready-to-paste JSON example **per step type** (inputs + values + the description it renders), see [step-recipes.md](step-recipes.md) — the from-scratch authoring cookbook.
+
 ## Top-level
 
 ```jsonc

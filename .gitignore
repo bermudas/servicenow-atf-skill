@@ -10,3 +10,7 @@ __pycache__/
 
 # Extracted ServiceNow ATF test cases (live data dump — not for commit)
 extracted-test-cases/
+
+# Local design/planning artifacts (brainstorming specs + implementation plans).
+# Kept out of the published skill: they reference the source instance hostname.
+docs/superpowers/

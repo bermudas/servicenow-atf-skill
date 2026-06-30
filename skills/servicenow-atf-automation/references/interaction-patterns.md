@@ -8,8 +8,10 @@ the faithful, machine-rendered shape of how the step targets and manipulates ele
 to (a) understand how each element type is addressed, (b) reverse-engineer an existing test, and
 (c) author a faithful mirror in Path B / Fluent / Playwright.
 
-> Companion docs: `yokohama-step-catalog.md` (which step types exist + usage) and
-> `step-types-reference.md` (the step types Path B pre-maps + their input element names).
+> Companion docs: `yokohama-step-catalog.md` (which step types exist + usage),
+> `step-types-reference.md` (the step types Path B pre-maps + their input element names), and
+> `step-recipes.md` — the **input side**: a copy-paste Path B JSON example per step type (this doc
+> is the *rendered* side; recipes are the *input* side that produces these renderings).
 
 > **The description shows display labels; ATF stores backing values.** You often **cannot**
 > author a step from the description text alone — see §2 (choice/reference resolution) and §4

@@ -1,0 +1,4550 @@
+{
+ "generated_from": "ServiceNow Yokohama Patch 12 — atf_input_variable + sys_atf_step_config + 25k-step corpus",
+ "format": "path-b-json-spec",
+ "note": "Example values are generic/OOTB and publish-safe. type=step_config:<sys_id> means the type is not pre-mapped in builder_operation.js.",
+ "count": 89,
+ "recipes": [
+  {
+   "type_keyword": "navigate_to_module",
+   "step_config_sys_id": "c832fc4073720300c79260bdfaf6a7a0",
+   "portable": true,
+   "name": "Navigate to Module",
+   "category": "Application Navigator",
+   "step_env": "UI",
+   "batch_direction": "Start a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 413,
+   "inputs": [
+    {
+     "element": "module",
+     "label": "Module",
+     "type": "reference",
+     "reference_table": "sys_app_module",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "navigate_to_module",
+    "module": "<sys_app_module sys_id>"
+   },
+   "renders_as": "Navigate to the '…' module in the '…' application",
+   "notes": []
+  },
+  {
+   "type_keyword": "app_menu_visibility",
+   "step_config_sys_id": "6228cf753752030064a52f3c8e41f1a8",
+   "portable": true,
+   "name": "Application Menu Visibility",
+   "category": "Application Navigator",
+   "step_env": "UI",
+   "batch_direction": "Start a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 113,
+   "inputs": [
+    {
+     "element": "navigator",
+     "label": "Navigator",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "ui15",
+     "is_choice": true,
+     "hint": "The navigator version to assert against"
+    },
+    {
+     "element": "visible_assert_type",
+     "label": "Visible assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "at_least_applications_visible",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "visible_applications",
+     "label": "Visible application menus",
+     "type": "glide_list",
+     "reference_table": "sys_app_application",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "not_visible_assert_type",
+     "label": "Not visible assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "at_least_applications_not_visible",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "not_visible_applications",
+     "label": "Not visible application menus",
+     "type": "glide_list",
+     "reference_table": "sys_app_application",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "app_menu_visibility"
+   },
+   "renders_as": "Confirm that at least the following application menus are visible in UI16: Problem",
+   "notes": [
+    "`navigator` is a choice — valid default is `ui15`; list others via discover_steps.sh.",
+    "`visible_assert_type` is a choice — valid default is `at_least_applications_visible`; list others via discover_steps.sh.",
+    "`not_visible_assert_type` is a choice — valid default is `at_least_applications_not_visible`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "module_visibility",
+   "step_config_sys_id": "f7cfc1973702030064a52f3c8e41f1d3",
+   "portable": true,
+   "name": "Module Visibility",
+   "category": "Application Navigator",
+   "step_env": "UI",
+   "batch_direction": "Start a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 37,
+   "inputs": [
+    {
+     "element": "navigator",
+     "label": "Navigator",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "ui15",
+     "is_choice": true,
+     "hint": "The navigator version to assert against"
+    },
+    {
+     "element": "visible_assert_type",
+     "label": "Visible assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "at_least_modules_visible",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "visible_modules",
+     "label": "Visible modules",
+     "type": "glide_list",
+     "reference_table": "sys_app_module",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "not_visible_assert_type",
+     "label": "Not visible assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "at_least_modules_not_visible",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "not_visible_modules",
+     "label": "Not visible modules",
+     "type": "glide_list",
+     "reference_table": "sys_app_module",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "module_visibility"
+   },
+   "renders_as": "Confirm that at least the following modules are visible in UI16: Articles",
+   "notes": [
+    "`navigator` is a choice — valid default is `ui15`; list others via discover_steps.sh.",
+    "`visible_assert_type` is a choice — valid default is `at_least_modules_visible`; list others via discover_steps.sh.",
+    "`not_visible_assert_type` is a choice — valid default is `at_least_modules_not_visible`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "test_page",
+   "step_config_sys_id": "33bb3cb343810210285ffa73cbb8f245",
+   "portable": true,
+   "name": "Test Page",
+   "category": "Configurable Workspace",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 7,
+   "inputs": [
+    {
+     "element": "returns",
+     "label": "Action returns",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "component",
+     "label": "Component",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "action_parameters",
+     "label": "Action inputs",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "hidden_function_description",
+     "label": "Hidden function description",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "hidden_parent_macroponent",
+     "label": "Hidden parent macroponent",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "function_to_call",
+     "label": "Action to perform",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": true,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "test_page",
+    "component": "<choice value — see notes>"
+   },
+   "renders_as": "Interacting with component: '…'",
+   "notes": []
+  },
+  {
+   "type_keyword": "open_workspace",
+   "step_config_sys_id": "b74ae80243700210285ffa73cbb8f2d2",
+   "portable": true,
+   "name": "Open Workspace Page",
+   "category": "Configurable Workspace",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 4,
+   "inputs": [
+    {
+     "element": "workspace_page_url",
+     "label": "Workspace URL",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "open_workspace",
+    "workspace_page_url": "<Workspace URL>"
+   },
+   "renders_as": "Navigate to URL.",
+   "notes": []
+  },
+  {
+   "type_keyword": "assert_text_on_page",
+   "step_config_sys_id": "475e0de3d732130089fca2285e610361",
+   "portable": true,
+   "name": "Assert Text on Page (Custom UI)",
+   "category": "Custom UI",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 1497,
+   "inputs": [
+    {
+     "element": "text",
+     "label": "Text",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Text to assert against"
+    },
+    {
+     "element": "assert_type",
+     "label": "Assert Type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "text_on_page",
+     "is_choice": true,
+     "hint": "Select an assert type"
+    },
+    {
+     "element": "mugshot_version",
+     "label": "Custom UI version",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "assert_text_on_page",
+    "text": "expected text on page",
+    "assert_type": "text_on_page"
+   },
+   "renders_as": "Assert that the text '…' is on the page. With a failure timeout of 5 Seconds",
+   "notes": [
+    "`assert_type` is a choice — valid default is `text_on_page`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "click_component",
+   "step_config_sys_id": "def25c4b73730300c79260bdfaf6a700",
+   "portable": true,
+   "name": "Click Component (Custom UI)",
+   "category": "Custom UI",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": true,
+   "uses_in_corpus": 1354,
+   "inputs": [
+    {
+     "element": "component",
+     "label": "Component",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": true,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "click_component",
+    "component": "<choice value — see notes>"
+   },
+   "renders_as": "Click the component: '…'",
+   "notes": [
+    "Recorded component: the component locator cannot be hand-written — capture it with scripts/capture_components.sh, then paste the mugshot JSON as the component input."
+   ]
+  },
+  {
+   "type_keyword": "component_state_validation",
+   "step_config_sys_id": "38907e937322130007d738682bf6a742",
+   "portable": true,
+   "name": "Component State Validation (Custom UI)",
+   "category": "Custom UI",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": true,
+   "uses_in_corpus": 831,
+   "inputs": [
+    {
+     "element": "component",
+     "label": "Component",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "read_only",
+     "is_choice": true,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "component_state_validation",
+    "component": "<choice value — see notes>",
+    "assert_type": "read_only"
+   },
+   "renders_as": "Confirm that the '…' component is enabled",
+   "notes": [
+    "Recorded component: the component locator cannot be hand-written — capture it with scripts/capture_components.sh, then paste the mugshot JSON as the component input.",
+    "`assert_type` is a choice — valid default is `read_only`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "set_component_values",
+   "step_config_sys_id": "e5dd168473330300c79260bdfaf6a794",
+   "portable": true,
+   "name": "Set Component Values (Custom UI)",
+   "category": "Custom UI",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": true,
+   "uses_in_corpus": 578,
+   "inputs": [
+    {
+     "element": "component_values",
+     "label": "Component values",
+     "type": "snapshot_template_value",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "set_component_values"
+   },
+   "renders_as": "Set the components on the page as follows: '…' = …",
+   "notes": [
+    "Recorded component: the component locator cannot be hand-written — capture it with scripts/capture_components.sh, then paste the mugshot JSON as the component input."
+   ]
+  },
+  {
+   "type_keyword": "open_service_portal_page",
+   "step_config_sys_id": "fc7e65d577332300e46abe41a9106106",
+   "portable": true,
+   "name": "Open Service Portal Page",
+   "category": "Custom UI",
+   "step_env": "UI",
+   "batch_direction": "Stop a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 170,
+   "inputs": [
+    {
+     "element": "portal_id",
+     "label": "Portal",
+     "type": "reference",
+     "reference_table": "sp_portal",
+     "mandatory": true,
+     "default": "",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "page_id",
+     "label": "Page",
+     "type": "reference",
+     "reference_table": "sp_page",
+     "mandatory": true,
+     "default": "",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "query_params",
+     "label": "Query parameters",
+     "type": "simple_name_values",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "open_service_portal_page",
+    "portal_id": "<choice value — see notes>",
+    "page_id": "<choice value — see notes>"
+   },
+   "renders_as": "Open Home page in the Service Portal portal",
+   "notes": []
+  },
+  {
+   "type_keyword": "component_value_validation",
+   "step_config_sys_id": "b4758c7453370300c792ddeeff7b128d",
+   "portable": true,
+   "name": "Component Value Validation (Custom UI)",
+   "category": "Custom UI",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": true,
+   "uses_in_corpus": 51,
+   "inputs": [
+    {
+     "element": "component_values",
+     "label": "Component values",
+     "type": "snapshot_template_value",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "component_value_validation"
+   },
+   "renders_as": "Validate the values as follows: '…' = '…', Page area = …",
+   "notes": [
+    "Recorded component: the component locator cannot be hand-written — capture it with scripts/capture_components.sh, then paste the mugshot JSON as the component input."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "<tenant-specific — discover on your instance>",
+   "portable": false,
+   "name": "Click UI Element (Custom)",
+   "category": "Custom UI",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 48,
+   "inputs": [
+    {
+     "element": "u_query_selector",
+     "label": "Query selector",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:<tenant-specific — discover on your instance>"
+   },
+   "renders_as": "Click on the UI element that matches the query …. Whatever action would happen when the user clicked UI element will happen.",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK.",
+    "Tenant-custom step (Global package, not OOTB) — will not exist on another instance; discover the equivalent with discover_steps.sh. The reusable *technique* is captured in § \"Extending ATF: reusable patterns behind the custom steps\" below."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "<tenant-specific — discover on your instance>",
+   "portable": false,
+   "name": "Execute customModal dialog",
+   "category": "Custom UI",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 5,
+   "inputs": [
+    {
+     "element": "u_confirmation_button",
+     "label": "Confirmation Button",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "u_field_values",
+     "label": "Field values",
+     "type": "simple_name_values",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:<tenant-specific — discover on your instance>",
+    "u_confirmation_button": "<Confirmation Button>",
+    "u_field_values": "short_description=ATF test^active=true"
+   },
+   "renders_as": "Set the following values on the form: u_work_notes: ATF left reason here And confirm dialog by clicking \"…\" button",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK.",
+    "Tenant-custom step (Global package, not OOTB) — will not exist on another instance; discover the equivalent with discover_steps.sh. The reusable *technique* is captured in § \"Extending ATF: reusable patterns behind the custom steps\" below."
+   ]
+  },
+  {
+   "type_keyword": "validate_outbound_email_from_notif",
+   "step_config_sys_id": "a5600fa0c3033300eaac11fe81d3ae6a",
+   "portable": true,
+   "name": "Validate Outbound Email Generated by Notification",
+   "category": "Email",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 1,
+   "inputs": [
+    {
+     "element": "table_name",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "sys_email",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "source_notification",
+     "label": "Source Notification",
+     "type": "reference",
+     "reference_table": "sysevent_email_action",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "conditions",
+     "label": "Conditions",
+     "type": "conditions",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "stateANYTHING^recipientsANYTHING^user_idANYTHING^subjectANYTHING^bodyANYTHING^EQ",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "validate_outbound_email_from_notif",
+    "source_notification": "<sysevent_email_action sys_id>"
+   },
+   "renders_as": "Validate that an email was generated by notification '…' matching query: …",
+   "notes": []
+  },
+  {
+   "type_keyword": "set_field_values",
+   "step_config_sys_id": "fcae4a935332120028bc29cac2dc340e",
+   "portable": true,
+   "name": "Set Field Values",
+   "category": "Form",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 3282,
+   "inputs": [
+    {
+     "element": "form_ui",
+     "label": "Form UI",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "standard_ui",
+     "is_choice": true,
+     "hint": "Set field values in the selected UI"
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "field_values",
+     "label": "Field values",
+     "type": "template_value",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Specific field values to set when this step is run"
+    }
+   ],
+   "example_spec": {
+    "type": "set_field_values",
+    "table": "incident",
+    "field_values": "short_description=ATF test^active=true"
+   },
+   "renders_as": "Set the following values on the form: Friday = …",
+   "notes": [
+    "`form_ui` is a choice — valid default is `standard_ui`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "click_ui_action",
+   "step_config_sys_id": "0f4a128297202200abe4bb7503ac4af0",
+   "portable": true,
+   "name": "Click a UI Action",
+   "category": "Form",
+   "step_env": "UI",
+   "batch_direction": "Stop a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 2773,
+   "inputs": [
+    {
+     "element": "form_ui",
+     "label": "Form UI",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "standard_ui",
+     "is_choice": true,
+     "hint": "Click a UI action in the selected UI"
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "action_type",
+     "label": "Action Type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "ui_action",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "declarative_action",
+     "label": "Declarative Action",
+     "type": "reference",
+     "reference_table": "sys_declarative_action_assignment",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "ui_action",
+     "label": "UI action",
+     "type": "reference",
+     "reference_table": "sys_ui_action",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "The UI Action to use on the form"
+    },
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": true,
+     "hint": "Assertion to make after clicking the UI Action"
+    }
+   ],
+   "example_spec": {
+    "type": "click_ui_action",
+    "table": "incident",
+    "ui_action": "<sys_ui_action sys_id>",
+    "assert_type": "<choice value — see notes>"
+   },
+   "renders_as": "Click UI action '…' on '…' form",
+   "notes": [
+    "`form_ui` is a choice — valid default is `standard_ui`; list others via discover_steps.sh.",
+    "`action_type` is a choice — valid default is `ui_action`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "open_existing",
+   "step_config_sys_id": "5f2e0e535332120028bc29cac2dc34d3",
+   "portable": true,
+   "name": "Open an Existing Record",
+   "category": "Form",
+   "step_env": "UI",
+   "batch_direction": "Start a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 2256,
+   "inputs": [
+    {
+     "element": "form_ui",
+     "label": "Form UI",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "standard_ui",
+     "is_choice": true,
+     "hint": "Open the record in the selected UI"
+    },
+    {
+     "element": "record_path",
+     "label": "Record path",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "record",
+     "is_choice": false,
+     "hint": "Determines record path for workspaces"
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "record_id",
+     "label": "Record",
+     "type": "document_id",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "view",
+     "label": "View",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "The name of the view to open on the form"
+    },
+    {
+     "element": "selected_tab_index",
+     "label": "Selected Tab Index",
+     "type": "integer",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "1",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "open_existing",
+    "table": "incident",
+    "record_id": "<Record>"
+   },
+   "renders_as": "Open the '…' form with id '…'",
+   "notes": [
+    "`form_ui` is a choice — valid default is `standard_ui`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "field_values_validation",
+   "step_config_sys_id": "1b97cd31872022008182c9ded0e3ece5",
+   "portable": true,
+   "name": "Field Values Validation",
+   "category": "Form",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 2214,
+   "inputs": [
+    {
+     "element": "form_ui",
+     "label": "Form UI",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "standard_ui",
+     "is_choice": true,
+     "hint": "Validate field values in the selected UI"
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "conditions",
+     "label": "Conditions",
+     "type": "conditions",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "The condition(s) to assert"
+    }
+   ],
+   "example_spec": {
+    "type": "field_values_validation",
+    "table": "incident",
+    "conditions": "short_description=ATF test^active=true"
+   },
+   "renders_as": "Validate that the form matches the following condition: State = …",
+   "notes": [
+    "`form_ui` is a choice — valid default is `standard_ui`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "submit_form",
+   "step_config_sys_id": "be8e0a935332120028bc29cac2dc34e4",
+   "portable": true,
+   "name": "Submit a Form",
+   "category": "Form",
+   "step_env": "UI",
+   "batch_direction": "Stop a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 1049,
+   "inputs": [
+    {
+     "element": "form_ui",
+     "label": "Form UI",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "standard_ui",
+     "is_choice": true,
+     "hint": "Submit the form in the selected UI"
+    },
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": true,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "submit_form",
+    "assert_type": "<choice value — see notes>"
+   },
+   "renders_as": "Submit the current form",
+   "notes": [
+    "`form_ui` is a choice — valid default is `standard_ui`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "field_state_validation",
+   "step_config_sys_id": "1dfece935332120028bc29cac2dc3478",
+   "portable": true,
+   "name": "Field State Validation",
+   "category": "Form",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 765,
+   "inputs": [
+    {
+     "element": "form_ui",
+     "label": "Form UI",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "standard_ui",
+     "is_choice": true,
+     "hint": "Validate field states in the selected UI"
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "visible",
+     "label": "Visible",
+     "type": "field_list",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "not_visible",
+     "label": "Not visible",
+     "type": "field_list",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "read_only",
+     "label": "Read only",
+     "type": "field_list",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "not_read_only",
+     "label": "Not read only",
+     "type": "field_list",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "mandatory",
+     "label": "Mandatory",
+     "type": "field_list",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "not_mandatory",
+     "label": "Not mandatory",
+     "type": "field_list",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "field_state_validation",
+    "table": "incident"
+   },
+   "renders_as": "Confirm that the following fields are read only: Name With a failure timeout of 5 Seconds",
+   "notes": [
+    "`form_ui` is a choice — valid default is `standard_ui`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "ui_action_visibility",
+   "step_config_sys_id": "d8fdf5e10b1022009cfdc71437673adc",
+   "portable": true,
+   "name": "UI Action Visibility",
+   "category": "Form",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 632,
+   "inputs": [
+    {
+     "element": "form_ui",
+     "label": "Form UI",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "standard_ui",
+     "is_choice": true,
+     "hint": "Assert UI action visibility in the selected UI"
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "visible",
+     "label": "Visible",
+     "type": "glide_list",
+     "reference_table": "sys_ui_action",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "not_visible",
+     "label": "Not visible",
+     "type": "glide_list",
+     "reference_table": "sys_ui_action",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "ui_action_visibility",
+    "table": "incident"
+   },
+   "renders_as": "Confirm that the following UI actions are visible: Copy With a failure timeout of 5 Seconds",
+   "notes": [
+    "`form_ui` is a choice — valid default is `standard_ui`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "open_new_form",
+   "step_config_sys_id": "05317cd10b10220050192f15d6673af8",
+   "portable": true,
+   "name": "Open a New Form",
+   "category": "Form",
+   "step_env": "UI",
+   "batch_direction": "Start a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 384,
+   "inputs": [
+    {
+     "element": "form_ui",
+     "label": "Form UI",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "standard_ui",
+     "is_choice": true,
+     "hint": "Select the UI to open the form"
+    },
+    {
+     "element": "record_path",
+     "label": "Record path",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "record",
+     "is_choice": false,
+     "hint": "Determines record path for workspaces"
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "view",
+     "label": "View",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "The name of the view to open on the form"
+    }
+   ],
+   "example_spec": {
+    "type": "open_new_form",
+    "table": "incident"
+   },
+   "renders_as": "Open a new '…' form",
+   "notes": [
+    "`form_ui` is a choice — valid default is `standard_ui`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "click_modal_button",
+   "step_config_sys_id": "22aed143dfe0220062fe6c7a4df2639d",
+   "portable": true,
+   "name": "Click Modal Button",
+   "category": "Form",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 163,
+   "inputs": [
+    {
+     "element": "form_ui",
+     "label": "Form UI",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "standard_ui",
+     "is_choice": true,
+     "hint": "Select the UI to click the modal button"
+    },
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "assertion_timeout",
+     "label": "Assertion timeout",
+     "type": "glide_duration",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "00:00:05",
+     "is_choice": false,
+     "hint": "Number of seconds to wait until the assertion is true"
+    },
+    {
+     "element": "ui_page",
+     "label": "UI page",
+     "type": "reference",
+     "reference_table": "sys_ui_page",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "button",
+     "label": "Button",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "modal_values",
+     "label": "Modal values",
+     "type": "simple_name_values",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "modal_action",
+     "label": "Modal action",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "confirm",
+     "is_choice": true,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "click_modal_button",
+    "assert_type": "<choice value — see notes>"
+   },
+   "renders_as": "Click on the button with id '…' within the modal UI page '…' With a failure timeout of 5 Seconds",
+   "notes": [
+    "`form_ui` is a choice — valid default is `standard_ui`; list others via discover_steps.sh.",
+    "`modal_action` is a choice — valid default is `confirm`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "add_attach_to_form",
+   "step_config_sys_id": "6932ee40b760330044026848ee11a960",
+   "portable": true,
+   "name": "Add Attachments to Form",
+   "category": "Form",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 19,
+   "inputs": [],
+   "example_spec": {
+    "type": "add_attach_to_form"
+   },
+   "renders_as": "Adds the following attachments to the current form:",
+   "notes": []
+  },
+  {
+   "type_keyword": "validate_list_ui_action",
+   "step_config_sys_id": "012105620fe2330091d0f00c97767ec4",
+   "portable": true,
+   "name": "Validate List UI Action Visibility",
+   "category": "List and Related List",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 574,
+   "inputs": [
+    {
+     "element": "list_type",
+     "label": "List type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "related_list",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "If list type is 'Related list', select the table of the parent form; otherwise select the table of the list of records for 'List' list type"
+    },
+    {
+     "element": "related_list",
+     "label": "Related List",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": true,
+     "hint": "Related list with UI Action(s) to validate"
+    },
+    {
+     "element": "related_list_table",
+     "label": "Related list table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "Related list table"
+    },
+    {
+     "element": "visible",
+     "label": "Visible",
+     "type": "glide_list",
+     "reference_table": "sys_ui_action",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "UI Actions to assert as visible"
+    },
+    {
+     "element": "not_visible",
+     "label": "Not visible",
+     "type": "glide_list",
+     "reference_table": "sys_ui_action",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "UI Actions to assert as not visible"
+    }
+   ],
+   "example_spec": {
+    "type": "validate_list_ui_action",
+    "list_type": "related_list",
+    "table": "incident",
+    "related_list": "<choice value — see notes>"
+   },
+   "renders_as": "This step will do nothing. Provide at least one UI action to assert as visible or not visible",
+   "notes": [
+    "`list_type` is a choice — valid default is `related_list`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "click_list_ui_action",
+   "step_config_sys_id": "c5f44934532332007e7829cac2dc342e",
+   "portable": true,
+   "name": "Click a List UI Action",
+   "category": "List and Related List",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 334,
+   "inputs": [
+    {
+     "element": "list_type",
+     "label": "List type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "related_list",
+     "is_choice": true,
+     "hint": "Select 'Related List' for a related list appearing on the form of a record or 'List' for the list view displaying a set of records from a table"
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "related_list",
+     "label": "Related list",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "related_list_table",
+     "label": "Related list table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "list_action",
+     "label": "List action",
+     "type": "reference",
+     "reference_table": "sys_ui_action",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "action_type",
+     "label": "Action type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "apply_to",
+     "label": "Apply to",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "record_id",
+     "label": "Record",
+     "type": "document_id",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": true,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "click_list_ui_action",
+    "list_type": "related_list",
+    "table": "incident",
+    "related_list": "<choice value — see notes>",
+    "related_list_table": "<Related list table>",
+    "list_action": "<sys_ui_action sys_id>",
+    "action_type": "<choice value — see notes>",
+    "record_id": "<Record>",
+    "assert_type": "<choice value — see notes>"
+   },
+   "renders_as": "Click the list banner button UI action '…' in the '…' list",
+   "notes": [
+    "`list_type` is a choice — valid default is `related_list`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "apply_list_filter",
+   "step_config_sys_id": "a69843f2531332007e7829cac2dc34d7",
+   "portable": true,
+   "name": "Apply Filter to List",
+   "category": "List and Related List",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 265,
+   "inputs": [
+    {
+     "element": "list_type",
+     "label": "List type",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "related_list",
+     "is_choice": true,
+     "hint": "Select 'Related List' for a related list appearing on the form of a record or 'List' for the list view displaying a set of records from a table"
+    },
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "related_list",
+     "label": "Related list",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "filter_conditions",
+     "label": "List filter",
+     "type": "conditions",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "related_list_table",
+     "label": "Related list table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "apply_list_filter",
+    "assert_type": "<choice value — see notes>",
+    "table": "incident",
+    "related_list": "<choice value — see notes>",
+    "filter_conditions": "short_description=ATF test^active=true",
+    "related_list_table": "<Related list table>"
+   },
+   "renders_as": "Apply the following filter to the '…' list: Approval for = …",
+   "notes": [
+    "`list_type` is a choice — valid default is `related_list`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "validate_record_in_list",
+   "step_config_sys_id": "7bdce31387400300709861fb97cb0b5a",
+   "portable": true,
+   "name": "Validate Record Present in List",
+   "category": "List and Related List",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 143,
+   "inputs": [
+    {
+     "element": "list_type",
+     "label": "List type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "related_list",
+     "is_choice": true,
+     "hint": "Select 'Related List' for a related list appearing on the form of a record or 'List' for the list view displaying a set of records from a table"
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "If list type is 'Related list', select the table of the parent form; otherwise select the table of the list of records for 'List' list type"
+    },
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "record_present",
+     "is_choice": true,
+     "hint": "Assertion to make upon executing the step"
+    },
+    {
+     "element": "related_list",
+     "label": "Related list",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": true,
+     "hint": "Related list with record to validate"
+    },
+    {
+     "element": "related_list_table",
+     "label": "Related list table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Related list table"
+    },
+    {
+     "element": "record_id",
+     "label": "Record",
+     "type": "document_id",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Record to check"
+    }
+   ],
+   "example_spec": {
+    "type": "validate_record_in_list",
+    "list_type": "related_list",
+    "table": "incident",
+    "assert_type": "record_present",
+    "related_list": "<choice value — see notes>",
+    "related_list_table": "<Related list table>",
+    "record_id": "<Record>"
+   },
+   "renders_as": "Validate that the record '…' is present in the '…' list",
+   "notes": [
+    "`list_type` is a choice — valid default is `related_list`; list others via discover_steps.sh.",
+    "`assert_type` is a choice — valid default is `record_present`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "open_record_in_list",
+   "step_config_sys_id": "0200ac2fe72003005c85cd19d2f6a942",
+   "portable": true,
+   "name": "Open a Record in List",
+   "category": "List and Related List",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 95,
+   "inputs": [
+    {
+     "element": "list_type",
+     "label": "List type",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "related_list",
+     "is_choice": true,
+     "hint": "Select 'Related List' for a related list appearing on the form of a record or 'List' for the list view displaying a set of records from a table"
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "If list type is 'Related list', select the table of the parent form; otherwise select the table of the list of records for 'List' list type"
+    },
+    {
+     "element": "related_list",
+     "label": "Related list",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": true,
+     "hint": "Related list with the record to open"
+    },
+    {
+     "element": "related_list_table",
+     "label": "Related list table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Related list table"
+    },
+    {
+     "element": "record_id",
+     "label": "Record",
+     "type": "document_id",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Record to open"
+    }
+   ],
+   "example_spec": {
+    "type": "open_record_in_list",
+    "table": "incident",
+    "related_list": "<choice value — see notes>",
+    "related_list_table": "<Related list table>",
+    "record_id": "<Record>"
+   },
+   "renders_as": "Open the record '…' in the '…' list",
+   "notes": [
+    "`list_type` is a choice — valid default is `related_list`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "related_list_visibility",
+   "step_config_sys_id": "8b84e5e837b1030064a52f3c8e41f170",
+   "portable": true,
+   "name": "Validate Related List Visibility",
+   "category": "List and Related List",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 71,
+   "inputs": [
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "visible",
+     "label": "Visible",
+     "type": "slushbucket",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "not_visible",
+     "label": "Not visible",
+     "type": "slushbucket",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "related_list_visibility",
+    "table": "incident"
+   },
+   "renders_as": "Confirm that the following related lists are visible on the '…' form: Task->Parent",
+   "notes": []
+  },
+  {
+   "type_keyword": "report_visibility",
+   "step_config_sys_id": "e6b32c570b10230083332dc3b6673a14",
+   "portable": true,
+   "name": "Report Visibility",
+   "category": "Reporting",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 2,
+   "inputs": [
+    {
+     "element": "report_id",
+     "label": "Report",
+     "type": "reference",
+     "reference_table": "sys_report",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "can_view_report",
+     "is_choice": true,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "report_visibility",
+    "report_id": "<sys_report sys_id>",
+    "assert_type": "can_view_report"
+   },
+   "renders_as": "Confirm report '…' can be viewed by the test user",
+   "notes": [
+    "`assert_type` is a choice — valid default is `can_view_report`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "dashboard_visibility",
+   "step_config_sys_id": "60a41086b31023003e5362ff86a8dc28",
+   "portable": true,
+   "name": "Responsive Dashboard Visibility",
+   "category": "Responsive Dashboards",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 2,
+   "inputs": [
+    {
+     "element": "dashboard_id",
+     "label": "Dashboard",
+     "type": "reference",
+     "reference_table": "pa_dashboards",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Choose the responsive dashboard to test visibility"
+    },
+    {
+     "element": "assert_type",
+     "label": "Assert Type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "dashboard_is_visible",
+     "is_choice": true,
+     "hint": "Choose the assertion type to test for"
+    }
+   ],
+   "example_spec": {
+    "type": "dashboard_visibility",
+    "dashboard_id": "<pa_dashboards sys_id>",
+    "assert_type": "dashboard_is_visible"
+   },
+   "renders_as": "Confirm the dashboard '…' is visible",
+   "notes": [
+    "`assert_type` is a choice — valid default is `dashboard_is_visible`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "dashboard_sharing",
+   "step_config_sys_id": "d4df4ce30b13130083332dc3b6673a29",
+   "portable": true,
+   "name": "Responsive Dashboard Sharing",
+   "category": "Responsive Dashboards",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 2,
+   "inputs": [
+    {
+     "element": "dashboard_id",
+     "label": "Dashboard",
+     "type": "reference",
+     "reference_table": "pa_dashboards",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Choose the responsive dashboard to test sharing for"
+    },
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "can_share_dashboard",
+     "is_choice": true,
+     "hint": "Choose the assertion type to test for"
+    }
+   ],
+   "example_spec": {
+    "type": "dashboard_sharing",
+    "dashboard_id": "<pa_dashboards sys_id>",
+    "assert_type": "can_share_dashboard"
+   },
+   "renders_as": "Confirm the dashboard '…' cannot be shared",
+   "notes": [
+    "`assert_type` is a choice — valid default is `can_share_dashboard`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "rest_send",
+   "step_config_sys_id": "e00571a10b3222000b7da95e93673a8f",
+   "portable": true,
+   "name": "Send REST Request - Inbound",
+   "category": "REST",
+   "step_env": "Server - REST",
+   "batch_direction": "Start a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 5,
+   "inputs": [
+    {
+     "element": "http_method",
+     "label": "Method",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "get",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "end_point",
+     "label": "Path",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "query_params",
+     "label": "Query Parameters",
+     "type": "simple_name_values",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "headers",
+     "label": "Headers",
+     "type": "simple_name_values",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "request_body",
+     "label": "Body",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "basic_auth",
+     "label": "Basic authentication",
+     "type": "reference",
+     "reference_table": "sys_auth_profile_basic",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "auth_type",
+     "label": "Authentication Type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "basic",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "mutual_auth",
+     "label": "Mutual Authentication",
+     "type": "reference",
+     "reference_table": "sys_certificate",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "rest_send",
+    "http_method": "get",
+    "end_point": "<Path>"
+   },
+   "renders_as": "Send a '…' request to '…'",
+   "notes": [
+    "`http_method` is a choice — valid default is `get`; list others via discover_steps.sh.",
+    "`auth_type` is a choice — valid default is `basic`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "rest_assert_json_element",
+   "step_config_sys_id": "afc114199f132200ef4afa7dc67fcf64",
+   "portable": true,
+   "name": "Assert JSON Response Payload Element",
+   "category": "REST",
+   "step_env": "Server - REST",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 4,
+   "inputs": [
+    {
+     "element": "element_name",
+     "label": "Element path",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "response_operation",
+     "label": "Operation",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "exists",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "element_value",
+     "label": "Value",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "rest_assert_json_element",
+    "element_name": "<Element path>"
+   },
+   "renders_as": "Assert a response payload element '…' is not empty",
+   "notes": [
+    "`response_operation` is a choice — valid default is `exists`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "rest_assert_status",
+   "step_config_sys_id": "2f4fa7309f132200ef4afa7dc67fcf0f",
+   "portable": true,
+   "name": "Assert Status Code",
+   "category": "REST",
+   "step_env": "Server - REST",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 3,
+   "inputs": [
+    {
+     "element": "response_operation",
+     "label": "Operation",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "equals",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "status_code",
+     "label": "Status code",
+     "type": "integer",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "rest_assert_status",
+    "status_code": "<Status code>"
+   },
+   "renders_as": "Assert a response status code is '…'",
+   "notes": [
+    "`response_operation` is a choice — valid default is `equals`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "rest_assert_payload",
+   "step_config_sys_id": "d53e40d59f132200ef4afa7dc67fcfc7",
+   "portable": true,
+   "name": "Assert Response Payload",
+   "category": "REST",
+   "step_env": "Server - REST",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 1,
+   "inputs": [
+    {
+     "element": "response_operation",
+     "label": "Operation",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "contains",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "response_body",
+     "label": "Response body",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "rest_assert_payload"
+   },
+   "renders_as": "Assert a response payload is '…'<sys_id>'…'<sys_id>'…'<sys_id>'…'<sys_id>'…'<sys_id>'…'<sys_id>'…'<sys_id>'…'<sys_id>'…'",
+   "notes": [
+    "`response_operation` is a choice — valid default is `contains`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "impersonate",
+   "step_config_sys_id": "071ee5b253331200040729cac2dc348d",
+   "portable": true,
+   "name": "Impersonate",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 1244,
+   "inputs": [
+    {
+     "element": "user",
+     "label": "User",
+     "type": "reference",
+     "reference_table": "sys_user",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "User to impersonate"
+    }
+   ],
+   "example_spec": {
+    "type": "impersonate",
+    "user": "<sys_user sys_id>"
+   },
+   "renders_as": "Impersonate a user",
+   "notes": []
+  },
+  {
+   "type_keyword": "create_user",
+   "step_config_sys_id": "d9bc5f21ff6033008d3f5d9ad53bf12d",
+   "portable": true,
+   "name": "Create a User",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 990,
+   "inputs": [
+    {
+     "element": "field_values",
+     "label": "User field values",
+     "type": "template_value",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "Specific User field values to set when this step is run"
+    },
+    {
+     "element": "first_name",
+     "label": "First name",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "last_name",
+     "label": "Last name",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "roles",
+     "label": "Roles",
+     "type": "glide_list",
+     "reference_table": "sys_user_role",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "impersonate",
+     "label": "Impersonate this user",
+     "type": "boolean",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "true",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "groups",
+     "label": "Groups",
+     "type": "glide_list",
+     "reference_table": "sys_user_group",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "sys_user",
+     "is_choice": false,
+     "hint": "User table"
+    }
+   ],
+   "example_spec": {
+    "type": "create_user",
+    "field_values": "short_description=ATF test^active=true",
+    "table": "sys_user"
+   },
+   "renders_as": "Create and impersonate user '…' With roles: …",
+   "notes": []
+  },
+  {
+   "type_keyword": "record_query",
+   "step_config_sys_id": "2d82e3c7531400109e02ddeeff7b12a7",
+   "portable": true,
+   "name": "Record Query",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 680,
+   "inputs": [
+    {
+     "element": "enforce_security",
+     "label": "Enforce security",
+     "type": "boolean",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "records_match_query",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "field_values",
+     "label": "Conditions",
+     "type": "conditions",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "record_query",
+    "assert_type": "records_match_query",
+    "table": "incident",
+    "field_values": "short_description=ATF test^active=true"
+   },
+   "renders_as": "Validate there is at least one record in '…' matching query: …",
+   "notes": [
+    "`assert_type` is a choice — valid default is `records_match_query`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "record_insert",
+   "step_config_sys_id": "14872288df60220062fe6c7a4df26319",
+   "portable": true,
+   "name": "Record Insert",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 601,
+   "inputs": [
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "record_successfully_inserted",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "enforce_security",
+     "label": "Enforce security",
+     "type": "boolean",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "true",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "field_values",
+     "label": "Field values",
+     "type": "template_value",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Specific field values to set when this step is run"
+    }
+   ],
+   "example_spec": {
+    "type": "record_insert",
+    "assert_type": "record_successfully_inserted",
+    "table": "incident",
+    "field_values": "short_description=ATF test^active=true"
+   },
+   "renders_as": "Insert a record into '…' with the following values: Name = …",
+   "notes": [
+    "`assert_type` is a choice — valid default is `record_successfully_inserted`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "run_server_script",
+   "step_config_sys_id": "41de4a935332120028bc29cac2dc349a",
+   "portable": true,
+   "name": "Run Server Side Script",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 270,
+   "inputs": [
+    {
+     "element": "jasmine_version",
+     "label": "Jasmine version",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "javascript: GlidePropertiesDB.get('sn_atf.jasmine.versions', '3.1').split(',').pop();",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "script",
+     "label": "Test script",
+     "type": "script",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "javascript:new ATFVariablesUtil().getDefaultServerSideScript();",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "run_server_script",
+    "jasmine_version": "<choice value — see notes>",
+    "script": "(function(){ /* server-side body */ })();"
+   },
+   "renders_as": "Run Server Side Validation Script",
+   "notes": [
+    "`jasmine_version` is a choice — valid default is `javascript: GlidePropertiesDB.get('sn_atf.jasmine.versions', '3.1').split(',').pop();`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "record_update",
+   "step_config_sys_id": "17a72288df60220062fe6c7a4df26397",
+   "portable": true,
+   "name": "Record Update",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 251,
+   "inputs": [
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "record_successfully_updated",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "enforce_security",
+     "label": "Enforce security",
+     "type": "boolean",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "true",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "record_id",
+     "label": "Record",
+     "type": "document_id",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "field_values",
+     "label": "Field values",
+     "type": "template_value",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Specific field values to set when this step is run"
+    }
+   ],
+   "example_spec": {
+    "type": "record_update",
+    "assert_type": "record_successfully_updated",
+    "table": "incident",
+    "record_id": "<Record>",
+    "field_values": "short_description=ATF test^active=true"
+   },
+   "renders_as": "Update a record in '…' with the following values: State = …",
+   "notes": [
+    "`assert_type` is a choice — valid default is `record_successfully_updated`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "<tenant-specific — discover on your instance>",
+   "portable": false,
+   "name": "Create Incident for Incident Management",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 124,
+   "inputs": [
+    {
+     "element": "u_caller",
+     "label": "Caller",
+     "type": "reference",
+     "reference_table": "sys_user",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "u_assignee",
+     "label": "Assignee",
+     "type": "reference",
+     "reference_table": "sys_user",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "u_location",
+     "label": "Location",
+     "type": "reference",
+     "reference_table": "cmn_location",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:<tenant-specific — discover on your instance>"
+   },
+   "renders_as": "",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK.",
+    "Tenant-custom step (Global package, not OOTB) — will not exist on another instance; discover the equivalent with discover_steps.sh. The reusable *technique* is captured in § \"Extending ATF: reusable patterns behind the custom steps\" below."
+   ]
+  },
+  {
+   "type_keyword": "record_validation",
+   "step_config_sys_id": "1f39a288df60220062fe6c7a4df2639d",
+   "portable": true,
+   "name": "Record Validation",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 70,
+   "inputs": [
+    {
+     "element": "enforce_security",
+     "label": "Enforce security",
+     "type": "boolean",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "true",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "record_validated",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "record_id",
+     "label": "Record",
+     "type": "document_id",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "field_values",
+     "label": "Field values",
+     "type": "conditions",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "record_validation",
+    "assert_type": "record_validated",
+    "table": "incident",
+    "record_id": "<Record>",
+    "field_values": "short_description=ATF test^active=true"
+   },
+   "renders_as": "Validate record from table '…' matches the following condition: Name = …",
+   "notes": [
+    "`assert_type` is a choice — valid default is `record_validated`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "0270b8005f30220012b44adb7f46666a",
+   "portable": true,
+   "name": "Record Query (Deprecated)",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 61,
+   "inputs": [
+    {
+     "element": "enforce_security",
+     "label": "Enforce security",
+     "type": "boolean",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "records_match_query",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "field_values",
+     "label": "Conditions",
+     "type": "conditions",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:0270b8005f30220012b44adb7f46666a",
+    "assert_type": "records_match_query",
+    "table": "incident",
+    "field_values": "short_description=ATF test^active=true"
+   },
+   "renders_as": "Validate there is at least one record in '…' matching query: …",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK.",
+    "DEPRECATED — prefer the non-deprecated variant.",
+    "`assert_type` is a choice — valid default is `records_match_query`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "<tenant-specific — discover on your instance>",
+   "portable": false,
+   "name": "Get Incident number",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 55,
+   "inputs": [
+    {
+     "element": "u_incident_record",
+     "label": "Incident Record",
+     "type": "reference",
+     "reference_table": "incident",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:<tenant-specific — discover on your instance>"
+   },
+   "renders_as": "",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK.",
+    "Tenant-custom step (Global package, not OOTB) — will not exist on another instance; discover the equivalent with discover_steps.sh. The reusable *technique* is captured in § \"Extending ATF: reusable patterns behind the custom steps\" below."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "<tenant-specific — discover on your instance>",
+   "portable": false,
+   "name": "Get JIRA Issue Key",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 35,
+   "inputs": [
+    {
+     "element": "u_cange_request",
+     "label": "Cange Request",
+     "type": "reference",
+     "reference_table": "change_request",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "u_jira_issue_record",
+     "label": "JIRA Issue Record",
+     "type": "reference",
+     "reference_table": "u_jira_issue",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:<tenant-specific — discover on your instance>"
+   },
+   "renders_as": "",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK.",
+    "Tenant-custom step (Global package, not OOTB) — will not exist on another instance; discover the equivalent with discover_steps.sh. The reusable *technique* is captured in § \"Extending ATF: reusable patterns behind the custom steps\" below."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "<tenant-specific — discover on your instance>",
+   "portable": false,
+   "name": "Sleep",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 22,
+   "inputs": [
+    {
+     "element": "u_seconds",
+     "label": "Seconds",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:<tenant-specific — discover on your instance>"
+   },
+   "renders_as": "",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK.",
+    "Tenant-custom step (Global package, not OOTB) — will not exist on another instance; discover the equivalent with discover_steps.sh. The reusable *technique* is captured in § \"Extending ATF: reusable patterns behind the custom steps\" below."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "<tenant-specific — discover on your instance>",
+   "portable": false,
+   "name": "Create Incident",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 17,
+   "inputs": [
+    {
+     "element": "u_assignee",
+     "label": "Assignee",
+     "type": "reference",
+     "reference_table": "sys_user",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "u_caller",
+     "label": "Caller",
+     "type": "reference",
+     "reference_table": "sys_user",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:<tenant-specific — discover on your instance>"
+   },
+   "renders_as": "",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK.",
+    "Tenant-custom step (Global package, not OOTB) — will not exist on another instance; discover the equivalent with discover_steps.sh. The reusable *technique* is captured in § \"Extending ATF: reusable patterns behind the custom steps\" below."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "<tenant-specific — discover on your instance>",
+   "portable": false,
+   "name": "Get Incident ID",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 13,
+   "inputs": [
+    {
+     "element": "u_incident_record",
+     "label": "Incident Record",
+     "type": "reference",
+     "reference_table": "incident",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:<tenant-specific — discover on your instance>"
+   },
+   "renders_as": "",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK.",
+    "Tenant-custom step (Global package, not OOTB) — will not exist on another instance; discover the equivalent with discover_steps.sh. The reusable *technique* is captured in § \"Extending ATF: reusable patterns behind the custom steps\" below."
+   ]
+  },
+  {
+   "type_keyword": "record_delete",
+   "step_config_sys_id": "8df72288df60220062fe6c7a4df2636d",
+   "portable": true,
+   "name": "Record Delete",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 12,
+   "inputs": [
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "record_successfully_deleted",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "enforce_security",
+     "label": "Enforce security",
+     "type": "boolean",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "true",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "record_id",
+     "label": "Record",
+     "type": "document_id",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "record_delete",
+    "assert_type": "record_successfully_deleted",
+    "table": "incident",
+    "record_id": "<Record>"
+   },
+   "renders_as": "Delete record '…' and confirm record was deleted",
+   "notes": [
+    "`assert_type` is a choice — valid default is `record_successfully_deleted`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "log",
+   "step_config_sys_id": "58ab71985f30220012b44adb7f46661e",
+   "portable": true,
+   "name": "Log",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 11,
+   "inputs": [
+    {
+     "element": "log",
+     "label": "Log",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "log",
+    "log": "checkpoint reached"
+   },
+   "renders_as": "Log: Test Start",
+   "notes": []
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "<tenant-specific — discover on your instance>",
+   "portable": false,
+   "name": "Get RITM number",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 6,
+   "inputs": [
+    {
+     "element": "u_incident_record",
+     "label": "Incident Record",
+     "type": "reference",
+     "reference_table": "incident",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:<tenant-specific — discover on your instance>"
+   },
+   "renders_as": "",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK.",
+    "Tenant-custom step (Global package, not OOTB) — will not exist on another instance; discover the equivalent with discover_steps.sh. The reusable *technique* is captured in § \"Extending ATF: reusable patterns behind the custom steps\" below."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "<tenant-specific — discover on your instance>",
+   "portable": false,
+   "name": "Get UR number by Incident",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 6,
+   "inputs": [
+    {
+     "element": "u_incident_record",
+     "label": "Incident Record",
+     "type": "reference",
+     "reference_table": "incident",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:<tenant-specific — discover on your instance>"
+   },
+   "renders_as": "",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK.",
+    "Tenant-custom step (Global package, not OOTB) — will not exist on another instance; discover the equivalent with discover_steps.sh. The reusable *technique* is captured in § \"Extending ATF: reusable patterns behind the custom steps\" below."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "<tenant-specific — discover on your instance>",
+   "portable": false,
+   "name": "Get Change number",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 4,
+   "inputs": [
+    {
+     "element": "u_incident_record",
+     "label": "Incident Record",
+     "type": "reference",
+     "reference_table": "incident",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:<tenant-specific — discover on your instance>"
+   },
+   "renders_as": "",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK.",
+    "Tenant-custom step (Global package, not OOTB) — will not exist on another instance; discover the equivalent with discover_steps.sh. The reusable *technique* is captured in § \"Extending ATF: reusable patterns behind the custom steps\" below."
+   ]
+  },
+  {
+   "type_keyword": "add_attach_to_record",
+   "step_config_sys_id": "52c6cdb3b710330044026848ee11a91d",
+   "portable": true,
+   "name": "Add Attachments to Existing Record",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 3,
+   "inputs": [
+    {
+     "element": "record_id",
+     "label": "Record",
+     "type": "document_id",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "add_attach_to_record",
+    "record_id": "<Record>",
+    "table": "incident"
+   },
+   "renders_as": "Adds the following attachments to record '…' on table '…': test.txt",
+   "notes": []
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "<tenant-specific — discover on your instance>",
+   "portable": false,
+   "name": "Get Problem number",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 1,
+   "inputs": [
+    {
+     "element": "u_problem_record",
+     "label": "Problem Record",
+     "type": "reference",
+     "reference_table": "problem",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:<tenant-specific — discover on your instance>"
+   },
+   "renders_as": "",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK.",
+    "Tenant-custom step (Global package, not OOTB) — will not exist on another instance; discover the equivalent with discover_steps.sh. The reusable *technique* is captured in § \"Extending ATF: reusable patterns behind the custom steps\" below."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "48c07cc7679313008b52f3b457415a3d",
+   "portable": true,
+   "name": "Validate enrollment status",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 1,
+   "inputs": [
+    {
+     "element": "process",
+     "label": "Password Reset Process",
+     "type": "reference",
+     "reference_table": "pwd_process",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "user",
+     "label": "User",
+     "type": "reference",
+     "reference_table": "sys_user",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:48c07cc7679313008b52f3b457415a3d",
+    "process": "<pwd_process sys_id>",
+    "user": "<sys_user sys_id>"
+   },
+   "renders_as": "Assert that user \"…\" is enrolled with process \"…\"",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "<tenant-specific — discover on your instance>",
+   "portable": false,
+   "name": "Get UR number by RITM",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 1,
+   "inputs": [
+    {
+     "element": "u_requested_item",
+     "label": "RITM",
+     "type": "reference",
+     "reference_table": "sc_req_item",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:<tenant-specific — discover on your instance>"
+   },
+   "renders_as": "",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK.",
+    "Tenant-custom step (Global package, not OOTB) — will not exist on another instance; discover the equivalent with discover_steps.sh. The reusable *technique* is captured in § \"Extending ATF: reusable patterns behind the custom steps\" below."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "84e977b05330220002c6435723dc3410",
+   "portable": true,
+   "name": "Custom Scripted StepConfig",
+   "category": "Server",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 1,
+   "inputs": [
+    {
+     "element": "user",
+     "label": "User",
+     "type": "reference",
+     "reference_table": "sys_user",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:84e977b05330220002c6435723dc3410",
+    "user": "<sys_user sys_id>"
+   },
+   "renders_as": "Assert that the name of user '…' starts with …",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK."
+   ]
+  },
+  {
+   "type_keyword": "set_variable_values",
+   "step_config_sys_id": "323ca6e1c3b2220076173b0ac3d3aec1",
+   "portable": true,
+   "name": "Set Variable Values",
+   "category": "Service Catalog",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 5,
+   "inputs": [
+    {
+     "element": "catalog_item",
+     "label": "Item",
+     "type": "reference",
+     "reference_table": "sc_cat_item",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "The current catalog item or record producer"
+    },
+    {
+     "element": "variable_values",
+     "label": "Variable Values",
+     "type": "variable_template_value",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "Select the required variable to set its value"
+    }
+   ],
+   "example_spec": {
+    "type": "set_variable_values",
+    "catalog_item": "<sc_cat_item sys_id>"
+   },
+   "renders_as": "Answer the questions on the form as follows: Comments = …",
+   "notes": []
+  },
+  {
+   "type_keyword": "order_catalog_item",
+   "step_config_sys_id": "c930b4b2c310320076173b0ac3d3aeec",
+   "portable": true,
+   "name": "Order Catalog Item",
+   "category": "Service Catalog",
+   "step_env": "UI",
+   "batch_direction": "Stop a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 5,
+   "inputs": [
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "form_submitted_to_server",
+     "is_choice": true,
+     "hint": "Select how ordering a catalog item affects the test"
+    }
+   ],
+   "example_spec": {
+    "type": "order_catalog_item",
+    "assert_type": "form_submitted_to_server"
+   },
+   "renders_as": "Order item and confirm that ordering is successful",
+   "notes": [
+    "`assert_type` is a choice — valid default is `form_submitted_to_server`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "open_catalog_item",
+   "step_config_sys_id": "2516c0e1c332220076173b0ac3d3ae39",
+   "portable": true,
+   "name": "Open a Catalog Item",
+   "category": "Service Catalog",
+   "step_env": "UI",
+   "batch_direction": "Start a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 4,
+   "inputs": [
+    {
+     "element": "catalog_item",
+     "label": "Catalog item",
+     "type": "reference",
+     "reference_table": "sc_cat_item",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Select the catalog item that you want to open"
+    }
+   ],
+   "example_spec": {
+    "type": "open_catalog_item",
+    "catalog_item": "<sc_cat_item sys_id>"
+   },
+   "renders_as": "Open '…' catalog item",
+   "notes": []
+  },
+  {
+   "type_keyword": "open_record_producer",
+   "step_config_sys_id": "77409f72c300320076173b0ac3d3ae19",
+   "portable": true,
+   "name": "Open a Record Producer",
+   "category": "Service Catalog",
+   "step_env": "UI",
+   "batch_direction": "Start a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 2,
+   "inputs": [
+    {
+     "element": "catalog_item",
+     "label": "Record Producer",
+     "type": "reference",
+     "reference_table": "sc_cat_item_producer",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Select the record producer that you want to open"
+    }
+   ],
+   "example_spec": {
+    "type": "open_record_producer",
+    "catalog_item": "<sc_cat_item_producer sys_id>"
+   },
+   "renders_as": "Open '…' Record Producer",
+   "notes": []
+  },
+  {
+   "type_keyword": "validate_variable_values",
+   "step_config_sys_id": "5a36c681c37e220076173b0ac3d3aecf",
+   "portable": true,
+   "name": "Validate Variable Values",
+   "category": "Service Catalog",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 1,
+   "inputs": [
+    {
+     "element": "catalog_item",
+     "label": "Item",
+     "type": "reference",
+     "reference_table": "sc_cat_item",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "The current catalog item or record producer"
+    },
+    {
+     "element": "catalog_conditions",
+     "label": "Catalog Conditions",
+     "type": "variable_conditions",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "Create conditions for variables. The test passes if the conditions evaluate to true"
+    }
+   ],
+   "example_spec": {
+    "type": "validate_variable_values",
+    "catalog_item": "<sc_cat_item sys_id>"
+   },
+   "renders_as": "Validate that the answer match the following condition: Action = … and Account name STARTSWITH atf test name and Should the password be reset? = … and Reason STARTSWITH atf test reason",
+   "notes": []
+  },
+  {
+   "type_keyword": "set_catalog_item_quantity",
+   "step_config_sys_id": "d5d9e7e7c3d7220076173b0ac3d3ae0b",
+   "portable": true,
+   "name": "Set Catalog Item Quantity",
+   "category": "Service Catalog",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 1,
+   "inputs": [
+    {
+     "element": "quantity",
+     "label": "Quantity",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "1",
+     "is_choice": true,
+     "hint": "Quantity of the catalog item"
+    }
+   ],
+   "example_spec": {
+    "type": "set_catalog_item_quantity",
+    "quantity": "1"
+   },
+   "renders_as": "Set quantity to 1",
+   "notes": [
+    "`quantity` is a choice — valid default is `1`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "submit_record_producer",
+   "step_config_sys_id": "ed59d8e5c332220076173b0ac3d3ae6a",
+   "portable": true,
+   "name": "Submit Record Producer",
+   "category": "Service Catalog",
+   "step_env": "UI",
+   "batch_direction": "Stop a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 1,
+   "inputs": [
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "form_submitted_to_server",
+     "is_choice": true,
+     "hint": "Select how submitting a record producer affects the test"
+    }
+   ],
+   "example_spec": {
+    "type": "submit_record_producer",
+    "assert_type": "form_submitted_to_server"
+   },
+   "renders_as": "Submit the Record Producer and confirm submission to server",
+   "notes": [
+    "`assert_type` is a choice — valid default is `form_submitted_to_server`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "set_variable_values_sp",
+   "step_config_sys_id": "2e4229b48703030070870cf888cb0b5c",
+   "portable": true,
+   "name": "Set Variable Values (SP)",
+   "category": "Service Catalog in Service Portal",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 194,
+   "inputs": [
+    {
+     "element": "catalog_item",
+     "label": "Item",
+     "type": "reference",
+     "reference_table": "sc_cat_item",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Current catalog item or record producer"
+    },
+    {
+     "element": "variable_set",
+     "label": "Multi-row Variable Set",
+     "type": "reference",
+     "reference_table": "item_option_new_set",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "Multi-row variable set for which variable values should be set"
+    },
+    {
+     "element": "variable_values",
+     "label": "Variable Values",
+     "type": "variable_template_value",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "Variable for which you can set the value"
+    }
+   ],
+   "example_spec": {
+    "type": "set_variable_values_sp",
+    "catalog_item": "<sc_cat_item sys_id>"
+   },
+   "renders_as": "Answer the questions on the form as follows: Room = …",
+   "notes": []
+  },
+  {
+   "type_keyword": "order_catalog_item_sp",
+   "step_config_sys_id": "c0fede515f23030076861f9f2f7313db",
+   "portable": true,
+   "name": "Order a Catalog Item (SP)",
+   "category": "Service Catalog in Service Portal",
+   "step_env": "UI",
+   "batch_direction": "Stop a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 61,
+   "inputs": [
+    {
+     "element": "assert_type",
+     "label": "Assert Type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "form_submitted_to_server",
+     "is_choice": true,
+     "hint": "Specifies how ordering the catalog item affects the test"
+    }
+   ],
+   "example_spec": {
+    "type": "order_catalog_item_sp",
+    "assert_type": "form_submitted_to_server"
+   },
+   "renders_as": "Order item and confirm that ordering is successful",
+   "notes": [
+    "`assert_type` is a choice — valid default is `form_submitted_to_server`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "open_catalog_item_sp",
+   "step_config_sys_id": "e81f02dc73e703008e6b0d573cf6a76f",
+   "portable": true,
+   "name": "Open a Catalog Item (SP)",
+   "category": "Service Catalog in Service Portal",
+   "step_env": "UI",
+   "batch_direction": "Start a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 60,
+   "inputs": [
+    {
+     "element": "portal_id",
+     "label": "Portal",
+     "type": "reference",
+     "reference_table": "sp_portal",
+     "mandatory": true,
+     "default": "81b75d3147032100ba13a5554ee4902b",
+     "is_choice": false,
+     "hint": "Portal associated with the test step"
+    },
+    {
+     "element": "page_id",
+     "label": "Page",
+     "type": "reference",
+     "reference_table": "sp_page",
+     "mandatory": true,
+     "default": "sc_cat_item",
+     "is_choice": false,
+     "hint": "Service Catalog page associated with the test step"
+    },
+    {
+     "element": "catalog_item",
+     "label": "Catalog Item",
+     "type": "reference",
+     "reference_table": "sc_cat_item",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Catalog item that you want to open"
+    },
+    {
+     "element": "query_params",
+     "label": "Query parameters",
+     "type": "simple_name_values",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "URL query parameters for the page, such as sys_id"
+    }
+   ],
+   "example_spec": {
+    "type": "open_catalog_item_sp",
+    "portal_id": "81b75d3147032100ba13a5554ee4902b",
+    "page_id": "sc_cat_item",
+    "catalog_item": "<sc_cat_item sys_id>"
+   },
+   "renders_as": "Open \"…\" in the \"…\" portal",
+   "notes": []
+  },
+  {
+   "type_keyword": "submit_record_producer_sp",
+   "step_config_sys_id": "7c69d2788743030070870cf888cb0b5f",
+   "portable": true,
+   "name": "Submit Record Producer (SP)",
+   "category": "Service Catalog in Service Portal",
+   "step_env": "UI",
+   "batch_direction": "Stop a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 54,
+   "inputs": [
+    {
+     "element": "assert_type",
+     "label": "Assert Type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "form_submitted_to_server",
+     "is_choice": true,
+     "hint": "Specifies how submitting the record producer affects the test"
+    }
+   ],
+   "example_spec": {
+    "type": "submit_record_producer_sp",
+    "assert_type": "form_submitted_to_server"
+   },
+   "renders_as": "Submit the Record Producer and confirm submission to server",
+   "notes": [
+    "`assert_type` is a choice — valid default is `form_submitted_to_server`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": "open_record_producer_sp",
+   "step_config_sys_id": "775638f29f3203002899d4b4232e70e5",
+   "portable": true,
+   "name": "Open a Record Producer (SP)",
+   "category": "Service Catalog in Service Portal",
+   "step_env": "UI",
+   "batch_direction": "Start a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 28,
+   "inputs": [
+    {
+     "element": "portal_id",
+     "label": "Portal",
+     "type": "reference",
+     "reference_table": "sp_portal",
+     "mandatory": true,
+     "default": "81b75d3147032100ba13a5554ee4902b",
+     "is_choice": false,
+     "hint": "Portal associated with the test step"
+    },
+    {
+     "element": "page_id",
+     "label": "Page",
+     "type": "reference",
+     "reference_table": "sp_page",
+     "mandatory": true,
+     "default": "9f12251147132100ba13a5554ee490f4",
+     "is_choice": false,
+     "hint": "Service Catalog page associated with the test step"
+    },
+    {
+     "element": "catalog_item",
+     "label": "Record Producer",
+     "type": "reference",
+     "reference_table": "sc_cat_item_producer",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Record producer that you want to open"
+    },
+    {
+     "element": "query_params",
+     "label": "Query parameters",
+     "type": "simple_name_values",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "URL query parameters for the page, such as sys_id"
+    }
+   ],
+   "example_spec": {
+    "type": "open_record_producer_sp",
+    "portal_id": "81b75d3147032100ba13a5554ee4902b",
+    "page_id": "9f12251147132100ba13a5554ee490f4",
+    "catalog_item": "<sc_cat_item_producer sys_id>"
+   },
+   "renders_as": "Open \"…\" in the \"…\" portal",
+   "notes": []
+  },
+  {
+   "type_keyword": "validate_variable_values_sp",
+   "step_config_sys_id": "2c8882759f1303002528d4b4232e708a",
+   "portable": true,
+   "name": "Validate Variable Values (SP)",
+   "category": "Service Catalog in Service Portal",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 15,
+   "inputs": [
+    {
+     "element": "catalog_item",
+     "label": "Item",
+     "type": "reference",
+     "reference_table": "sc_cat_item",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Current catalog item or record producer"
+    },
+    {
+     "element": "variable_set",
+     "label": "Multi-row Variable Set",
+     "type": "reference",
+     "reference_table": "item_option_new_set",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "Multi-row variable set for which variable values should be validated"
+    },
+    {
+     "element": "catalog_conditions",
+     "label": "Catalog Conditions",
+     "type": "variable_conditions",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "Conditions for variable validation. If the conditions evaluate to true, the test passes"
+    }
+   ],
+   "example_spec": {
+    "type": "validate_variable_values_sp",
+    "catalog_item": "<sc_cat_item sys_id>"
+   },
+   "renders_as": "Validate that the answer match the following condition: Service Recipient =",
+   "notes": []
+  },
+  {
+   "type_keyword": "variable_state_validation_sp",
+   "step_config_sys_id": "1ebb17799f1303002528d4b4232e70c0",
+   "portable": true,
+   "name": "Variable State Validation (SP)",
+   "category": "Service Catalog in Service Portal",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 7,
+   "inputs": [
+    {
+     "element": "catalog_item",
+     "label": "Catalog item",
+     "type": "reference",
+     "reference_table": "sc_cat_item",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Current catalog item"
+    },
+    {
+     "element": "variable_set",
+     "label": "Multi-row Variable Set",
+     "type": "reference",
+     "reference_table": "item_option_new_set",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "Multi-row variable set for which variable states should be validated"
+    },
+    {
+     "element": "visible",
+     "label": "Visible",
+     "type": "slushbucket",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "Validates if the selected variables are shown in the catalog. If they are not visible, the step fails"
+    },
+    {
+     "element": "not_visible",
+     "label": "Not visible",
+     "type": "slushbucket",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "Validates if the selected variables are hidden in the catalog. If they are visible, the step fails."
+    },
+    {
+     "element": "read_only",
+     "label": "Read only",
+     "type": "slushbucket",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "Validates if the selected variables are read-only. If they are not read-only, the step fails"
+    },
+    {
+     "element": "not_read_only",
+     "label": "Not read only",
+     "type": "slushbucket",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "Validates if the selected variables are not read-only. If they are read-only, the step fails."
+    },
+    {
+     "element": "mandatory",
+     "label": "Mandatory",
+     "type": "slushbucket",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "Validates if the selected variables are mandatory. If they are not mandatory, the step fails"
+    },
+    {
+     "element": "not_mandatory",
+     "label": "Not mandatory",
+     "type": "slushbucket",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "Validates if the selected variables are not mandatory. If they are mandatory, the step fails"
+    }
+   ],
+   "example_spec": {
+    "type": "variable_state_validation_sp",
+    "catalog_item": "<sc_cat_item sys_id>"
+   },
+   "renders_as": "Confirm that the following variables are not visible: Current worksite location (WL), New worksite location (WL) Confirm that the following variables are mandatory: Comments",
+   "notes": []
+  },
+  {
+   "type_keyword": "open_order_guide_sp",
+   "step_config_sys_id": "aced8452731b13008e6b0d573cf6a783",
+   "portable": true,
+   "name": "Open an Order Guide (SP)",
+   "category": "Service Catalog in Service Portal",
+   "step_env": "UI",
+   "batch_direction": "Start a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 5,
+   "inputs": [
+    {
+     "element": "portal_id",
+     "label": "Portal",
+     "type": "reference",
+     "reference_table": "sp_portal",
+     "mandatory": true,
+     "default": "81b75d3147032100ba13a5554ee4902b",
+     "is_choice": false,
+     "hint": "Portal associated with the test step"
+    },
+    {
+     "element": "page_id",
+     "label": "Page",
+     "type": "reference",
+     "reference_table": "sp_page",
+     "mandatory": true,
+     "default": "sc_cat_item_guide",
+     "is_choice": false,
+     "hint": "Service Catalog page associated with the test step"
+    },
+    {
+     "element": "catalog_item",
+     "label": "Order Guide",
+     "type": "reference",
+     "reference_table": "sc_cat_item_guide",
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": "Order guide that you want to open"
+    },
+    {
+     "element": "query_params",
+     "label": "Query Parameters",
+     "type": "simple_name_values",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": "URL query parameters for the page, such as sys_id"
+    }
+   ],
+   "example_spec": {
+    "type": "open_order_guide_sp",
+    "portal_id": "81b75d3147032100ba13a5554ee4902b",
+    "page_id": "sc_cat_item_guide",
+    "catalog_item": "<sc_cat_item_guide sys_id>"
+   },
+   "renders_as": "Open \"…\" in the \"…\" portal",
+   "notes": []
+  },
+  {
+   "type_keyword": "set_catalog_item_quantity_sp",
+   "step_config_sys_id": "697ce2d87323030076860d573cf6a708",
+   "portable": true,
+   "name": "Set Catalog Item Quantity (SP)",
+   "category": "Service Catalog in Service Portal",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 3,
+   "inputs": [
+    {
+     "element": "quantity",
+     "label": "Quantity",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "1",
+     "is_choice": true,
+     "hint": "Quantity of the catalog item that you want to order"
+    }
+   ],
+   "example_spec": {
+    "type": "set_catalog_item_quantity_sp",
+    "quantity": "1"
+   },
+   "renders_as": "Set quantity to 4",
+   "notes": [
+    "`quantity` is a choice — valid default is `1`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "b29d452f779b30100dfa1bfaae5a99ff",
+   "portable": true,
+   "name": "Software Query",
+   "category": "Service Graph",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 23,
+   "inputs": [
+    {
+     "element": "assert_type",
+     "label": "Assert Type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "records_match_query",
+     "is_choice": true,
+     "hint": ""
+    },
+    {
+     "element": "hardware",
+     "label": "Hardware",
+     "type": "document_id",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "manufacturer",
+     "label": "Manufacturer",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "name",
+     "label": "Name",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "version",
+     "label": "Version",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "discovery_source",
+     "label": "Discovery Source",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:b29d452f779b30100dfa1bfaae5a99ff",
+    "assert_type": "records_match_query",
+    "hardware": "<Hardware>",
+    "discovery_source": "<Discovery Source>"
+   },
+   "renders_as": "Validate there are software record(s) installed on hardware matching query: ….5.2 and Discovery source:SG-Intune",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK.",
+    "`assert_type` is a choice — valid default is `records_match_query`; list others via discover_steps.sh."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "ad98609c77b101100dfa1bfaae5a9922",
+   "portable": true,
+   "name": "Run Cleanse Serial Number Operation",
+   "category": "Service Graph",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 19,
+   "inputs": [
+    {
+     "element": "input_serial_number",
+     "label": "Input Serial Number",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "output_serial_number",
+     "label": "Output Serial Number",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:ad98609c77b101100dfa1bfaae5a9922",
+    "input_serial_number": "<Input Serial Number>"
+   },
+   "renders_as": "Validate the BCleanse Serial Number Operation for input: '…' Produces Output: '…'",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "2286b17f77d330100dfa1bfaae5a99fd",
+   "portable": true,
+   "name": "Run Transformation",
+   "category": "Service Graph",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 10,
+   "inputs": [
+    {
+     "element": "import_set",
+     "label": "Import Set",
+     "type": "document_id",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:2286b17f77d330100dfa1bfaae5a99fd",
+    "import_set": "<Import Set>"
+   },
+   "renders_as": "Run the transformer for a given import set.",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "82ff4b5e77061110a52b1bfaae5a9987",
+   "portable": true,
+   "name": "Call IRE",
+   "category": "Service Graph",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 9,
+   "inputs": [
+    {
+     "element": "fail_on_ire_warning",
+     "label": "Fail on IRE Warning",
+     "type": "boolean",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "false",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "ire_payload",
+     "label": "IRE Payload",
+     "type": "json",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:82ff4b5e77061110a52b1bfaae5a9987",
+    "ire_payload": "<IRE Payload>"
+   },
+   "renders_as": "Send the following payload to the IRE: { \"…\": [ { \"…\": \"…\", \"…\": { \"…\": \"…\", \"…\": \"…\", \"…\": \"…\" }, \"…\": [ { \"…\": { \"…\": \"…\", \"…\": \"…\", \"…\": \"…\" }, \"…\": \"…\" } ], \"…\": \"…\", \"…\": { \"…\": \"…\", \"…\": \"…\", \"…\": \"…\", \"…\": \"…\" } } ] }",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "624402ba77d06110258d234468106127",
+   "portable": true,
+   "name": "Call ADM",
+   "category": "Service Graph",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 1,
+   "inputs": [
+    {
+     "element": "computer_source_native_key",
+     "label": "Computer Source Native Key",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "tcp_connections",
+     "label": "TCP Connections",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "running_process",
+     "label": "Running Process",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:624402ba77d06110258d234468106127",
+    "computer_source_native_key": "<Computer Source Native Key>",
+    "tcp_connections": "<TCP Connections>",
+    "running_process": "<Running Process>"
+   },
+   "renders_as": "Call the ADM API with inputs:",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "e7981060774b0110a52b1bfaae5a998b",
+   "portable": true,
+   "name": "Cleanse MAC Address Operation",
+   "category": "Service Graph Operations",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 9,
+   "inputs": [
+    {
+     "element": "mac_address_input",
+     "label": "MAC Address Input",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "mac_address_expected_output",
+     "label": "MAC Address Expected Output",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:e7981060774b0110a52b1bfaae5a998b",
+    "mac_address_input": "<MAC Address Input>"
+   },
+   "renders_as": "Validate the Cleanse MAC Address Operation for input: AAAAAAAAAAAA Produces Output:",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "b6e08bc3778321100692ffdc3c5a99e7",
+   "portable": true,
+   "name": "Cleanse Hardware Model with Model number Operation",
+   "category": "Service Graph Operations",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 5,
+   "inputs": [
+    {
+     "element": "manufacturer_input",
+     "label": "Manufacturer Input",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "model_number_input",
+     "label": "Model Number Input",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "model_input",
+     "label": "Model Input",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "match_expected",
+     "label": "Match Expected",
+     "type": "boolean",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "expected_manufacturer_output",
+     "label": "Expected Manufacturer Output",
+     "type": "reference",
+     "reference_table": "core_company",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "expected_model_output",
+     "label": "Expected Model Output",
+     "type": "reference",
+     "reference_table": "cmdb_model",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:b6e08bc3778321100692ffdc3c5a99e7"
+   },
+   "renders_as": "Validate the Cleanse Hardware Model With Model Number Operation for input: CMDB_INT_UTIL_MOCK_MANUFACTURER_NAME_3,, Produces output: manufacturer sys_id:'…' manufacturer name:'…' model sys_id: '…' model name:'…'",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK."
+   ]
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "b8e30bda77c21110a52b1bfaae5a99b4",
+   "portable": true,
+   "name": "CI Lookup Operation",
+   "category": "Service Graph Operations",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 3,
+   "inputs": [
+    {
+     "element": "discovery_source",
+     "label": "Discovery Source",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "source_native_key",
+     "label": "Source Native Key",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "ci_field",
+     "label": "CI Field",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "expected_output",
+     "label": "Expected Output",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:b8e30bda77c21110a52b1bfaae5a99b4",
+    "discovery_source": "<Discovery Source>",
+    "source_native_key": "<Source Native Key>",
+    "ci_field": "<CI Field>"
+   },
+   "renders_as": "Validate the CI Lookup Operation for: Discovery Source:ServiceNow Source Native Key:mockabc CI Field:name Produces Output:",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK."
+   ]
+  },
+  {
+   "type_keyword": "open_form_sp",
+   "step_config_sys_id": "ca58a941e7020300b2888f49c2f6a95e",
+   "portable": true,
+   "name": "Open a Form (SP)",
+   "category": "Service Portal",
+   "step_env": "UI",
+   "batch_direction": "Start a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 23,
+   "inputs": [
+    {
+     "element": "portal_id",
+     "label": "Portal",
+     "type": "reference",
+     "reference_table": "sp_portal",
+     "mandatory": true,
+     "default": "81b75d3147032100ba13a5554ee4902b",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "page_id",
+     "label": "Page",
+     "type": "reference",
+     "reference_table": "sp_page",
+     "mandatory": true,
+     "default": "form",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "param_sys_id",
+     "label": "sys_id",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "param_view",
+     "label": "View",
+     "type": "string",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "query_params",
+     "label": "Query parameters",
+     "type": "simple_name_values",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "open_form_sp",
+    "portal_id": "81b75d3147032100ba13a5554ee4902b",
+    "page_id": "form",
+    "table": "incident"
+   },
+   "renders_as": "Open Form page in the Service Portal portal",
+   "notes": []
+  },
+  {
+   "type_keyword": "submit_form_sp",
+   "step_config_sys_id": "f410c93423220300ab65ff5e17bf651e",
+   "portable": true,
+   "name": "Submit a Form (SP)",
+   "category": "Service Portal",
+   "step_env": "UI",
+   "batch_direction": "Stop a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 5,
+   "inputs": [
+    {
+     "element": "assert_type",
+     "label": "Assert type",
+     "type": "choice",
+     "reference_table": null,
+     "mandatory": false,
+     "default": "",
+     "is_choice": true,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "submit_form_sp",
+    "assert_type": "<choice value — see notes>"
+   },
+   "renders_as": "Submit the current form and confirm form submitted to server",
+   "notes": []
+  },
+  {
+   "type_keyword": "field_values_validation_sp",
+   "step_config_sys_id": "d72d0556e7020300b2888f49c2f6a916",
+   "portable": true,
+   "name": "Field Values Validation (SP)",
+   "category": "Service Portal",
+   "step_env": "UI",
+   "batch_direction": "Run in the middle of a batch execution",
+   "recorded_component": false,
+   "uses_in_corpus": 2,
+   "inputs": [
+    {
+     "element": "table",
+     "label": "Table",
+     "type": "table_name",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    },
+    {
+     "element": "conditions",
+     "label": "Conditions",
+     "type": "conditions",
+     "reference_table": null,
+     "mandatory": true,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "field_values_validation_sp",
+    "table": "incident",
+    "conditions": "short_description=ATF test^active=true"
+   },
+   "renders_as": "Validate that the form matches the following condition: Type = …",
+   "notes": []
+  },
+  {
+   "type_keyword": null,
+   "step_config_sys_id": "06ebf46229220110fa9b4ca2fb4c9dc1",
+   "portable": true,
+   "name": "Start topic",
+   "category": "Virtual Agent",
+   "step_env": "Server - Independent",
+   "batch_direction": "none",
+   "recorded_component": false,
+   "uses_in_corpus": 1,
+   "inputs": [
+    {
+     "element": "topic_id",
+     "label": "Topic ID",
+     "type": "reference",
+     "reference_table": "sys_cs_topic",
+     "mandatory": false,
+     "default": "",
+     "is_choice": false,
+     "hint": ""
+    }
+   ],
+   "example_spec": {
+    "type": "step_config:06ebf46229220110fa9b4ca2fb4c9dc1"
+   },
+   "renders_as": "",
+   "notes": [
+    "Not pre-mapped in builder_operation.js STEP_CONFIGS — add the keyword→sys_id (use scripts/discover_steps.sh) to author via build_test.sh, or use the raw step_config sys_id with the Fluent SDK."
+   ]
+  }
+ ]
+}
